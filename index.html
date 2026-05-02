@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkillSwap</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SkillSwap</p>
+            <h1>Teach something. Learn anything.</h1>
+          </div>
+          <button class="icon-button" id="profileButton" aria-label="Open profile">AM</button>
+        </header>
+
+        <section class="credit-panel">
+          <div>
+            <span class="label">Your credits</span>
+            <strong id="creditBalance">3</strong>
+          </div>
+          <button class="secondary-button" id="earnCreditsButton">Earn</button>
+        </section>
+
+        <nav class="tabs" aria-label="Main screens">
+          <button class="tab active" data-screen="discover">Discover</button>
+          <button class="tab" data-screen="booking">Book</button>
+          <button class="tab" data-screen="sessions">Sessions</button>
+        </nav>
+
+        <section class="screen active" id="discoverScreen">
+          <div class="section-heading">
+            <div>
+              <span class="label">Global matches</span>
+              <h2>People you can learn from today</h2>
+            </div>
+            <button class="chip active" id="smartMatchButton">Best fit</button>
+          </div>
+          <div class="match-list" id="matchList"></div>
+        </section>
+
+        <section class="screen" id="bookingScreen">
+          <div class="section-heading">
+            <div>
+              <span class="label">Book a session</span>
+              <h2 id="bookingTitle">Choose a mentor</h2>
+            </div>
+          </div>
+          <article class="booking-card" id="bookingCard">
+            <p>Select someone from Discover to book a 30-minute learning session.</p>
+          </article>
+        </section>
+
+        <section class="screen" id="sessionsScreen">
+          <div class="section-heading">
+            <div>
+              <span class="label">Your week</span>
+              <h2>Upcoming sessions</h2>
+            </div>
+          </div>
+          <div class="session-list" id="sessionList"></div>
+        </section>
+
+        <section class="screen" id="roomScreen">
+          <div class="section-heading">
+            <div>
+              <span class="label">Session room</span>
+              <h2 id="roomTitle">Conversation</h2>
+            </div>
+            <button class="chip" data-screen="sessions">Back</button>
+          </div>
+          <article class="video-card">
+            <div class="video-grid">
+              <div class="video-tile self">AM</div>
+              <div class="video-tile partner" id="roomInitials">JW</div>
+            </div>
+            <div class="call-row">
+              <strong id="callTimer">30:00</strong>
+              <button class="primary-button compact" id="startCallButton">Start video call</button>
+            </div>
+          </article>
+          <article class="chat-card">
+            <div class="chat-log" id="chatLog"></div>
+            <form class="chat-form" id="chatForm">
+              <input id="chatInput" type="text" placeholder="Write a message..." autocomplete="off" />
+              <button class="primary-button compact">Send</button>
+            </form>
+          </article>
+        </section>
+      </section>
+
+      <aside class="strategy-panel">
+        <span class="label">MVP focus</span>
+        <h2>A global skill exchange, powered by credits.</h2>
+        <p>
+          This first version proves the main loop: show what you can teach, find people who teach what you want,
+          spend credits to learn, and earn credits by helping someone else.
+        </p>
+        <div class="mini-grid">
+          <div>
+            <strong>1</strong>
+            <span>Create profile</span>
+          </div>
+          <div>
+            <strong>2</strong>
+            <span>Match globally</span>
+          </div>
+          <div>
+            <strong>3</strong>
+            <span>Book video time</span>
+          </div>
+          <div>
+            <strong>4</strong>
+            <span>Earn credits</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <dialog class="profile-modal" id="profileModal">
+      <form method="dialog">
+        <button class="close-button" aria-label="Close profile">x</button>
+        <span class="label">Your profile</span>
+        <h2>Aksel Myers</h2>
+        <div class="profile-block">
+          <span>I can teach</span>
+          <p>Beginner coding, Turkish culture, productivity systems</p>
+        </div>
+        <div class="profile-block">
+          <span>I want to learn</span>
+          <p>Spanish conversation, product design, guitar basics</p>
+        </div>
+        <button class="primary-button">Looks good</button>
+      </form>
+    </dialog>
+
+    <dialog class="profile-modal" id="creditStoreModal">
+      <form method="dialog">
+        <button class="close-button" aria-label="Close credit store">x</button>
+        <span class="label">Credit store</span>
+        <h2>Buy credits</h2>
+        <p class="muted">Demo checkout only. No real payment is charged in this prototype.</p>
+        <div class="store-list">
+          <button class="store-option" value="cancel" data-buy-credits="3">
+            <strong>3 credits</strong>
+            <span>$4.99</span>
+          </button>
+          <button class="store-option" value="cancel" data-buy-credits="8">
+            <strong>8 credits</strong>
+            <span>$9.99</span>
+          </button>
+          <button class="store-option" value="cancel" data-buy-credits="20">
+            <strong>20 credits</strong>
+            <span>$19.99</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
